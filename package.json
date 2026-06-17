@@ -1,0 +1,12 @@
+{
+  "name": "bharaghor-assam-clone",
+  "version": "1.0.0",
+  "description": "High-fidelity clone of bharaghor.in focusing on Assam and its districts.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y browser-sync start --server --files \"*.html, *.css, *.js\"",
+    "dev": "npx -y browser-sync start --server --files \"*.html, *.css, *.js\""
+  },
+  "author": "Antigravity",
+  "license": "ISC"
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44">
+  <!-- Orange locator pin with house inside -->
+  <path d="M22 2 C14.8 2, 9 7.8, 9 15 C9 24.8, 22 40, 22 40 C22 40, 35 24.8, 35 15 C35 7.8, 29.2 2, 22 2 Z" fill="#FE6726"/>
+  <!-- White house silhouette inside the pin -->
+  <path d="M22 10 L30 17 L30 27 L26 27 L26 20 L18 20 L18 27 L14 27 L14 17 Z" fill="#FFFFFF"/>
+  
+  <!-- Text Logo on a single line: BharaGhor (matching light theme) -->
+  <text x="48" y="28" font-family="'Outfit', 'Inter', sans-serif" font-size="22" font-weight="800" letter-spacing="-0.02em" fill="#3F404C">Bhara<tspan fill="#FE6726">Ghor</tspan></text>
+</svg>

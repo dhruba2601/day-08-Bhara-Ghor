@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="google-adsense-account" content="ca-pub-9848847685625401">
+  
+  <!-- Favicons -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg">
+  
+  <!-- Primary SEO -->
+  <title>Bhara Ghor — BharaGhor চাই আছা? এতিয়াই পাবা। (No Brokerage)</title>
+  <meta name="description" content="Find verified rooms, PGs, and flat shares for rent across major Assam cities (Guwahati, Dibrugarh, Jorhat, Tezpur, Silchar) with zero brokerage and direct owner contact.">
+  <meta name="keywords" content="rooms for rent, PG in Guwahati, flats in Assam, rent room Tezpur, paying guest Dibrugarh, room finder, BharaGhor, direct owner room">
+  <meta name="robots" content="index, follow">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <meta name="author" content="Bhara Ghor">
+  <meta name="theme-color" content="#0A21C0">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bharaghor.in/">
+  <meta property="og:title" content="Bhara Ghor — BharaGhor চাই আছা? এতিয়াই পাবা। (No Brokerage)">
+  <meta property="og:description" content="Zero brokerage, direct owner listings. Find rooms, PGs, and flatmates across Assam.">
+  <meta property="og:image" content="https://bharaghor.in/og-cover.png">
+  
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  
+  <!-- Google Identity Services (GSI) -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="main-header">
+    <div class="header-container">
+      <a href="#/" class="logo">
+        <img src="logo.svg" alt="BharaGhor" style="height: 40px; width: auto;">
+      </a>
+      
+      <div class="header-actions">
+        <!-- Desktop List Room Button -->
+        <button class="btn btn-primary" id="list-room-nav-btn" style="border-radius: 50px; padding: 8px 20px; font-weight: 700; background-color: var(--accent); color: #FFFFFF; font-size: 0.85rem; border: none; box-shadow: 0 4px 12px rgba(255, 92, 26, 0.25);">List Room</button>
+
+        <!-- Desktop User Profile/Sign-In Container -->
+        <div id="user-menu-desktop" class="user-menu-wrap"></div>
+        
+        <!-- Mobile Menu Trigger -->
+        <button id="mobile-menu-trigger" class="mobile-menu-btn" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+    <div class="mobile-nav-content">
+      <div class="mobile-nav-header">
+        <a href="#/" class="logo">
+          <img src="logo.svg" alt="BharaGhor" style="height: 40px; width: auto;">
+        </a>
+        <button class="mobile-close-btn" id="mobile-menu-close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="mobile-nav-list">
+        <a href="#/" class="mobile-nav-item"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="#/search" class="mobile-nav-item"><i class="fa-solid fa-magnifying-glass"></i> Find Rooms</a>
+        <a href="#/blog" class="mobile-nav-item"><i class="fa-regular fa-newspaper"></i> Blog</a>
+        <a href="#/contact" class="mobile-nav-item"><i class="fa-regular fa-envelope"></i> Contact</a>
+        <a href="#/about" class="mobile-nav-item"><i class="fa-regular fa-circle-question"></i> About Us</a>
+        
+        <!-- Mobile List Room Option -->
+        <button class="mobile-list-btn" id="list-room-nav-btn-mobile"><i class="fa-solid fa-plus-circle"></i> List Your Room</button>
+        
+        <!-- Mobile User Profile/Sign-In Container -->
+        <div id="user-menu-mobile" class="user-menu-mobile-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic SPA Content Viewport -->
+  <main id="app-view">
+    <!-- app.js will dynamically swap in layout containers here -->
+    <div class="app-loader">
+      <div class="spinner"></div>
+      <p>Loading Bhara Ghor...</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand-col">
+        <a href="#/" class="logo mb-4">
+          <img src="logo.svg" alt="BharaGhor" style="height: 40px; width: auto;">
+        </a>
+        <p class="brand-desc">Direct rental discovery platform. Zero brokerage, 100% owner verified listings. Find rooms, PGs, and flatmates in just a few clicks.</p>
+        <div class="social-links">
+          <a href="https://instagram.com/thezombie._.d" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/919365844130" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-links-col">
+        <h4>Discover Rooms</h4>
+        <ul>
+          <li><a href="#/search?city=Kamrup Metropolitan">Rooms in Kamrup Metro</a></li>
+          <li><a href="#/search?city=Dibrugarh">Rooms in Dibrugarh</a></li>
+          <li><a href="#/search?city=Jorhat">Rooms in Jorhat</a></li>
+          <li><a href="#/search?city=Nagaon">Rooms in Nagaon</a></li>
+          <li><a href="#/search?city=Cachar">Rooms in Silchar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Support & Company</h4>
+        <ul>
+          <li><a href="#/about">About Us</a></li>
+          <li><a href="#/contact">Contact Us</a></li>
+          <li><a href="#/blog">Homeowner Blog</a></li>
+          <li><a href="#/privacy">Privacy Policy</a></li>
+          <li><a href="#/terms">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Get in Touch</h4>
+        <p class="contact-info"><i class="fa-solid fa-location-dot"></i> Guwahati, Assam, India</p>
+        <p class="contact-info"><i class="fa-regular fa-envelope"></i> <a href="mailto:bharaghorassam@gmail.com">bharaghorassam@gmail.com</a></p>
+        <p class="contact-info"><i class="fa-brands fa-whatsapp"></i> Direct Support Available</p>
+        <div class="app-badges mt-4">
+          <span class="badge-tagline">100% Direct Owner Listing. Zero Brokerage.</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Bhara Ghor. Built with <i class="fa-solid fa-heart accent-text"></i> for direct housing. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Auth Modal (Simulated Google Sign-in) -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="modal-card auth-card animate-zoom">
+      <button class="modal-close" id="auth-modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="auth-header">
+        <div class="auth-logo-wrap" style="margin-bottom: 20px;">
+          <img src="logo.svg" alt="BharaGhor" style="height: 60px; width: auto;">
+        </div>
+        <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Welcome!</h3>
+        <p id="auth-subtitle" style="font-size: 0.9rem; color: var(--text-muted);">Find rooms near you or list yours free</p>
+      </div>
+      
+      <!-- STEP 1: Continue with Google button -->
+      <div class="auth-body" id="auth-step-1" style="padding: 12px 0 0; display: flex; justify-content: center;">
+        <!-- Real Google Sign-in rendered container -->
+        <div id="google-gsi-button-container" style="display: flex; justify-content: center; margin: 10px 0;"></div>
+      </div>
+
+      <!-- STEP 1.5: Removed simulated login - real Google Sign-In only -->
+
+      <!-- STEP 2: Role Selection (hidden initially) -->
+      <div class="auth-body" id="auth-step-2" style="display: none; padding: 12px 0 0;">
+        <div class="auth-role-selection">
+          <div class="auth-role-card" id="role-seeker-btn">
+            <div class="role-icon seeker-icon">
+              <i class="fa-solid fa-magnifying-glass-location"></i>
+            </div>
+            <h4>I need a Room</h4>
+            <span class="role-desc">Browse local listings, view coordinates, and call verified owners.</span>
+            <span class="btn btn-primary btn-sm w-100" style="margin-top: 10px;">Select Seeker</span>
+          </div>
+          
+          <div class="auth-role-card" id="role-owner-btn">
+            <div class="role-icon owner-icon">
+              <i class="fa-solid fa-house-laptop"></i>
+            </div>
+            <h4>I have a Room</h4>
+            <span class="role-desc">List room/PG spaces, manage posts, and update availability status.</span>
+            <span class="btn btn-secondary btn-sm w-100" style="margin-top: 10px;">Select Owner</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2b: Owner Phone Verification (hidden initially) -->
+      <div class="auth-body" id="auth-step-phone" style="display: none; padding: 12px 0 0;">
+        <div style="text-align: center; margin-bottom: 20px;">
+          <div style="width: 60px; height: 60px; background: rgba(255,92,26,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;">
+            <i class="fa-solid fa-mobile-screen" style="font-size: 1.5rem; color: var(--accent);"></i>
+          </div>
+          <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: var(--text-main);">Add Your WhatsApp Number</h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Tenants will use this number to contact you directly. Required to list rooms.</p>
+        </div>
+        <div class="form-group mb-3">
+          <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 6px;">WhatsApp / Contact Number *</label>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <span style="padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-muted); font-size: 0.9rem; white-space: nowrap;">+91</span>
+            <input type="tel" id="owner-phone-input" placeholder="9876543210" maxlength="10" pattern="[6-9][0-9]{9}" style="flex: 1; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-main); font-size: 0.95rem;">
+          </div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;"><i class="fa-solid fa-lock" style="font-size: 0.7rem;"></i> Only shown to signed-in users. Not visible to guests.</p>
+        </div>
+        <button id="btn-confirm-phone" class="btn btn-primary w-100" style="padding: 12px; font-weight: 700; border: none; border-radius: 10px;">Confirm & Register as Owner</button>
+        <button id="btn-back-to-role" class="btn" style="width: 100%; margin-top: 8px; background: transparent; border: none; color: var(--text-muted); font-size: 0.85rem; cursor: pointer;">← Back to role selection</button>
+      </div>
+
+      <div class="auth-footer" style="margin-top: 24px; border-top: 1px solid var(--border-color); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; align-items: center;">
+        <p>By continuing, you agree to our <a href="#/terms">Terms</a> & <a href="#/privacy">Privacy Policy</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Room Details Modal -->
+  <div id="room-detail-modal" class="modal-overlay">
+    <div class="modal-card room-detail-card animate-zoom">
+      <button class="modal-close" id="room-detail-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="room-detail-content" id="room-detail-content-target">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- List Room Modal -->
+  <div id="list-room-modal" class="modal-overlay">
+    <div class="modal-card list-room-card animate-zoom">
+      <button class="modal-close" id="list-room-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="list-room-header">
+        <h3>List Your Room in 2 Minutes</h3>
+        <p>Zero charges, direct enquiries from tenants. No brokerage involved.</p>
+      </div>
+      <form id="list-room-form" class="list-room-form-body">
+        <!-- STEP 1: Basic details -->
+        <div class="form-step active" data-step="1">
+          <h4 class="form-step-title">1. Room Details & Pricing</h4>
+          <div class="form-group-grid">
+            <div class="form-group">
+              <label for="room-title">Listing Title *</label>
+              <input type="text" id="room-title" placeholder="e.g. 1 BHK Semi-Furnished Room near Cotton College" required>
+            </div>
+            <div class="form-group">
+              <label for="room-type">Property Type *</label>
+              <select id="room-type" required>
+                <option value="Room">Single Room</option>
+                <option value="Flat">Flat / Apartment</option>
+                <option value="PG">Paying Guest (PG)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="room-rent">Monthly Rent (₹) *</label>
+              <input type="number" id="room-rent" placeholder="e.g. 6000" min="500" required>
+            </div>
+            <div class="form-group">
+              <label for="room-deposit">Security Deposit (₹) *</label>
+              <input type="number" id="room-deposit" placeholder="e.g. 12000" min="0" required>
+            </div>
+            <div class="form-group">
+              <label for="room-sharing">Sharing/Room Type *</label>
+              <select id="room-sharing" required>
+                <option value="Single">Single Occupancy</option>
+                <option value="Double">Double Sharing</option>
+                <option value="Triple">Triple Sharing</option>
+                <option value="Private Room">Private Room in Flat</option>
+                <option value="Full Flat">Full Flat</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="room-gender">Preferred Tenant *</label>
+              <select id="room-gender" required>
+                <option value="Any">Any (Bachelors/Family)</option>
+                <option value="Male">Boys Only</option>
+                <option value="Female">Girls Only</option>
+                <option value="Family">Families Only</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions mt-4">
+            <button type="button" class="btn btn-primary w-100 next-step-btn" data-next="2">Next: Location & Coords <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Location and Map coordinates -->
+        <div class="form-step" data-step="2">
+          <h4 class="form-step-title">2. Choose Location in Assam</h4>
+          <div class="form-group-grid">
+            <div class="form-group">
+              <label for="form-city">District/City *</label>
+              <select id="form-city" required>
+                <!-- Dynamically loaded in app.js -->
+              </select>
+            </div>
+            <div class="form-group" style="position: relative;">
+              <label for="form-neighborhood">Area / Neighborhood *</label>
+              <input type="text" id="form-neighborhood" placeholder="e.g. Ganeshguri or Jalukbari" required autocomplete="off">
+              <div class="autocomplete-popover" id="form-neighborhood-autocomplete" style="top: 100%; left: 0; right: 0; z-index: 1000; max-height: 200px; overflow-y: auto;"></div>
+            </div>
+            <div class="form-group col-span-2">
+              <label for="form-address">Full Physical Address *</label>
+              <input type="text" id="form-address" placeholder="e.g. House No. 24, Near Gauhati University, Jalukbari, Guwahati 781014" required>
+            </div>
+          </div>
+
+          <!-- Coordinate selector Leaflet map -->
+          <div class="form-group mt-3">
+            <label>Select GPS Location on Map (Click on map to pin your room) *</label>
+            <div id="form-map" class="list-room-mini-map"></div>
+            <div class="manual-coords-inputs" style="display: flex; gap: 16px; margin-top: 12px; align-items: flex-end; flex-wrap: wrap;">
+              <div class="form-group" style="flex: 1; min-width: 120px; margin: 0;">
+                <label for="coords-lat" style="font-size: 0.8rem; margin-bottom: 4px; display: block; color: var(--text-light);">Latitude</label>
+                <input type="number" step="any" id="coords-lat" value="26.1445" style="width: 100%; padding: 8px 12px; font-size: 0.85rem; border-radius: 8px; background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-main);" required>
+              </div>
+              <div class="form-group" style="flex: 1; min-width: 120px; margin: 0;">
+                <label for="coords-lng" style="font-size: 0.8rem; margin-bottom: 4px; display: block; color: var(--text-light);">Longitude</label>
+                <input type="number" step="any" id="coords-lng" value="91.7362" style="width: 100%; padding: 8px 12px; font-size: 0.85rem; border-radius: 8px; background: var(--bg-secondary); border: 1px solid var(--border-color); color: var(--text-main);" required>
+              </div>
+              <button type="button" id="btn-live-location" class="btn btn-secondary" style="padding: 8px 16px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.85rem; border-radius: 8px; height: 38px; border-color: var(--accent); color: var(--accent); background: transparent; cursor: pointer; transition: all 0.2s ease;">
+                <i class="fa-solid fa-location-crosshairs"></i> Live Location
+              </button>
+            </div>
+          </div>
+
+          <div class="form-actions form-actions-between mt-4">
+            <button type="button" class="btn btn-secondary prev-step-btn" data-prev="1"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button type="button" class="btn btn-primary next-step-btn" data-next="3">Next: Photos & Contact <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Photos, Details, Contact and Submit -->
+        <div class="form-step" data-step="3">
+          <h4 class="form-step-title">3. Contact Info & Submission</h4>
+          <div class="form-group">
+            <label for="room-desc">Room Description & Highlights</label>
+            <textarea id="room-desc" rows="3" placeholder="Provide details like near landmark, running water timings, safety, rule restrictions, kitchen setup..."></textarea>
+          </div>
+          
+          <div class="form-group mt-2">
+            <label>Amenities Available</label>
+            <div class="amenities-checkbox-grid">
+              <label class="checkbox-container">
+                <input type="checkbox" name="amenity" value="Wifi"> Wifi
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="amenity" value="Water Supply 24/7"> 24/7 Water
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="amenity" value="Two Wheeler Parking"> Two-Wheeler Park
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="amenity" value="Car Parking"> Car Parking
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="amenity" value="Food Included"> Fooding Included
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="amenity" value="Power Backup"> Power Backup
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="amenity" value="Security Guard"> Security Guard
+              </label>
+              <label class="checkbox-container">
+                <input type="checkbox" name="amenity" value="Balcony"> Attached Balcony
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group-grid mt-3">
+            <div class="form-group">
+              <label for="owner-name">Owner Name *</label>
+              <input type="text" id="owner-name" placeholder="Your name" required readonly>
+            </div>
+            <div class="form-group">
+              <label for="owner-phone">WhatsApp/Contact Number *</label>
+              <input type="tel" id="owner-phone" placeholder="e.g. 9876543210" maxlength="10" pattern="[6-9][0-9]{9}" required>
+              <small style="color: var(--text-muted); font-size: 0.75rem; display: block; margin-top: 4px;">10-digit Indian mobile number. This is what tenants will call.</small>
+            </div>
+            <div class="form-group col-span-2">
+              <label>Room Photos <span style="color: var(--text-muted); font-weight: 400;">(Up to 3 images: Main photo + 2 optional interior photos)</span></label>
+              <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
+                <!-- 3 Photo Upload Grid -->
+                <div class="photo-upload-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                  <!-- Slot 1 (Main Photo) -->
+                  <div class="photo-upload-slot" id="photo-slot-1" style="border: 2px dashed var(--border-color); border-radius: 12px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--bg-primary); cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s ease;">
+                    <input type="file" id="room-img-file-1" accept="image/*" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 5;">
+                    <div class="slot-placeholder" id="placeholder-1" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); text-align: center; padding: 10px;">
+                      <i class="fa-solid fa-camera" style="font-size: 1.5rem; color: var(--accent);"></i>
+                      <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-main);">Main Photo *</span>
+                    </div>
+                    <div class="slot-preview" id="preview-container-1" style="display: none; width: 100%; height: 100%; position: relative;">
+                      <img id="preview-img-1" src="" style="width: 100%; height: 100%; object-fit: cover;" alt="Main Preview">
+                      <button type="button" class="btn-remove-slot-img" data-slot="1" style="position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; background: rgba(0,0,0,0.6); border: none; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10;"><i class="fa-solid fa-xmark" style="font-size: 0.8rem;"></i></button>
+                    </div>
+                  </div>
+
+                  <!-- Slot 2 -->
+                  <div class="photo-upload-slot" id="photo-slot-2" style="border: 2px dashed var(--border-color); border-radius: 12px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--bg-primary); cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s ease;">
+                    <input type="file" id="room-img-file-2" accept="image/*" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 5;">
+                    <div class="slot-placeholder" id="placeholder-2" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); text-align: center; padding: 10px;">
+                      <i class="fa-solid fa-plus" style="font-size: 1.5rem;"></i>
+                      <span style="font-size: 0.75rem; font-weight: 500;">Add Photo 2</span>
+                    </div>
+                    <div class="slot-preview" id="preview-container-2" style="display: none; width: 100%; height: 100%; position: relative;">
+                      <img id="preview-img-2" src="" style="width: 100%; height: 100%; object-fit: cover;" alt="Preview 2">
+                      <button type="button" class="btn-remove-slot-img" data-slot="2" style="position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; background: rgba(0,0,0,0.6); border: none; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10;"><i class="fa-solid fa-xmark" style="font-size: 0.8rem;"></i></button>
+                    </div>
+                  </div>
+
+                  <!-- Slot 3 -->
+                  <div class="photo-upload-slot" id="photo-slot-3" style="border: 2px dashed var(--border-color); border-radius: 12px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--bg-primary); cursor: pointer; position: relative; overflow: hidden; transition: all 0.3s ease;">
+                    <input type="file" id="room-img-file-3" accept="image/*" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 5;">
+                    <div class="slot-placeholder" id="placeholder-3" style="display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text-muted); text-align: center; padding: 10px;">
+                      <i class="fa-solid fa-plus" style="font-size: 1.5rem;"></i>
+                      <span style="font-size: 0.75rem; font-weight: 500;">Add Photo 3</span>
+                    </div>
+                    <div class="slot-preview" id="preview-container-3" style="display: none; width: 100%; height: 100%; position: relative;">
+                      <img id="preview-img-3" src="" style="width: 100%; height: 100%; object-fit: cover;" alt="Preview 3">
+                      <button type="button" class="btn-remove-slot-img" data-slot="3" style="position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; background: rgba(0,0,0,0.6); border: none; color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10;"><i class="fa-solid fa-xmark" style="font-size: 0.8rem;"></i></button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Combined URL Inputs for optional URLs -->
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+                  <div style="display: flex; align-items: center; gap: 10px; color: var(--text-muted); font-size: 0.8rem;">
+                    <div style="flex:1; height:1px; background: var(--border-color);"></div>
+                    OR paste image links (optional)
+                    <div style="flex:1; height:1px; background: var(--border-color);"></div>
+                  </div>
+                  <input type="url" id="room-img-url-1" placeholder="Paste link for Main Photo" style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-main); font-size: 0.9rem;">
+                  <input type="url" id="room-img-url-2" placeholder="Paste link for Photo 2" style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-main); font-size: 0.9rem;">
+                  <input type="url" id="room-img-url-3" placeholder="Paste link for Photo 3" style="width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-primary); color: var(--text-main); font-size: 0.9rem;">
+                </div>
+
+                <!-- Progress text indicator -->
+                <div id="upload-progress-multi" style="display: none; margin-top: 8px; text-align: center;">
+                  <i class="fa-solid fa-spinner fa-spin" style="color: var(--accent);"></i>
+                  <span id="upload-progress-text" style="font-size: 0.85rem; color: var(--text-muted); margin-left: 6px;">Uploading photos...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions form-actions-between mt-4">
+            <button type="button" class="btn btn-secondary prev-step-btn" data-prev="2"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> List Room Instantly</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Listing Modal -->
+  <div id="edit-room-modal" class="modal-overlay">
+    <div class="modal-card edit-room-card animate-zoom">
+      <button class="modal-close" id="edit-room-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="edit-room-header">
+        <h3>Edit Room Details</h3>
+        <p>Update listing title, monthly rent, security deposit, and description.</p>
+      </div>
+      <form id="edit-room-form" class="edit-room-form-body">
+        <input type="hidden" id="edit-room-id">
+        <div class="form-group mb-3">
+          <label for="edit-room-title">Listing Title *</label>
+          <input type="text" id="edit-room-title" placeholder="e.g. 1 BHK Semi-Furnished Flat near Cotton University" required>
+        </div>
+        <div class="form-group-grid">
+          <div class="form-group">
+            <label for="edit-room-rent">Monthly Rent (₹) *</label>
+            <input type="number" id="edit-room-rent" placeholder="e.g. 8500" min="500" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-room-deposit">Security Deposit (₹) *</label>
+            <input type="number" id="edit-room-deposit" placeholder="e.g. 17000" min="0" required>
+          </div>
+        </div>
+        <div class="form-group mt-3">
+          <label for="edit-room-desc">Room Description *</label>
+          <textarea id="edit-room-desc" rows="4" placeholder="Update description details..." required></textarea>
+        </div>
+        <div class="form-actions form-actions-between mt-4">
+          <button type="button" class="btn btn-secondary" id="edit-room-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes <i class="fa-solid fa-check"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Location Permission Modal -->
+  <div id="location-modal" class="modal-overlay">
+    <div class="modal-card location-card animate-zoom" style="max-width: 400px; padding: 40px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; border-radius: 24px;">
+      <!-- Circular Glowing Icon -->
+      <div class="location-icon-wrapper" style="width: 90px; height: 90px; border-radius: 50%; background: #101224; border: 4px solid #090A14; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1px rgba(10, 33, 192, 0.05);">
+        <div style="width: 68px; height: 68px; border-radius: 50%; background: #0e123d; display: flex; align-items: center; justify-content: center;">
+          <i class="fa-solid fa-location-arrow" style="font-size: 1.8rem; color: #0A21C0; transform: translate(-2px, 2px);"></i>
+        </div>
+      </div>
+      
+      <!-- Title & Subtitle -->
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <h3 style="font-size: 1.8rem; font-weight: 700; color: var(--text-main); margin: 0;">Allow Location</h3>
+        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin: 0;">BharaGhor needs your location to show rooms near you. Your location is <strong>never stored</strong>.</p>
+      </div>
+      
+      <!-- Action buttons -->
+      <div style="display: flex; flex-direction: column; gap: 16px; width: 100%;">
+        <button class="btn btn-primary" id="btn-allow-location-access" style="width: 100%; border-radius: 50px; font-weight: 700; padding: 14px 28px; font-size: 1rem; border: none;">Allow Location Access</button>
+        <button class="btn" id="btn-search-by-area-instead" style="background: transparent; border: none; color: var(--text-muted); text-decoration: underline; font-weight: 500; cursor: pointer; font-size: 0.9rem; padding: 0;">Search by area instead</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Firebase SDK (Compat Version) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+
+  <!-- Core scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
